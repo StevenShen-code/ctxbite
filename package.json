@@ -1,0 +1,14 @@
+{
+  "name": "ctxbite",
+  "version": "1.0.0",
+  "description": "Find the biggest tool outputs in a Codex or Claude Code session, offline.",
+  "license": "MIT",
+  "bin": { "ctxbite": "./bin/ctxbite.cjs" },
+  "files": ["bin", "src/core.js", "src/report.js", "src/demo.js", "assets/demo.svg", "index.html", "README.zh-CN.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test test/core.test.cjs test/cli.test.cjs && node scripts/build.cjs --check"
+  },
+  "keywords": ["codex", "claude-code", "jsonl", "context-window", "cli", "offline"]
+}

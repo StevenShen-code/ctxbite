@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Find the biggest and repeated tool results in Codex and Claude Code JSONL sessions. Works offline, in one file.">
+  <title>ctxbite — Who ate my context?</title>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><svg aria-hidden="true" width="27" height="27" viewBox="0 0 42 43"><path fill="#ff693d" d="M0 0h42v10H32v12H21v10h12v11H0z"/></svg>ctxbite</div>
+    <div class="navTools">
+      <span class="offline"><i></i><span data-zh="本地处理">Runs locally</span></span>
+      <button class="plain" id="language">中文</button>
+      <button class="plain" id="reset" data-zh="重置为示例">Reset to demo</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <h1 data-zh="谁占了我的上下文？">Who ate my context?</h1>
+        <p data-zh="找出 Codex 或 Claude Code 会话里最大、最重复的工具输出。">Find the largest and repeated tool results in a Codex or Claude Code session.</p>
+      </div>
+      <div class="filebox">
+        <button id="open" class="primary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5"/></svg>
+          <span data-zh="选择 .jsonl 会话">Open .jsonl</span>
+        </button>
+        <input id="file" type="file" accept=".jsonl,.ndjson" hidden>
+        <small data-zh="或拖到页面任意位置">or drop a file anywhere</small>
+      </div>
+    </section>
+    <details id="help">
+      <summary data-zh="在哪里找会话文件？">Where are my session files?</summary>
+      <p>Codex &nbsp; <code>~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl</code></p>
+      <p>Claude Code &nbsp; <code>~/.claude/projects/&lt;project&gt;/&lt;session&gt;.jsonl</code></p>
+      <p data-zh="Windows 里可用 %USERPROFILE% 替代 ~ 。只选一个文件。文件不会上传，导出不含原文，统计信息仍可能敏感。">On Windows replace ~ with %USERPROFILE%. Pick one file. Nothing is uploaded. Exports omit raw text, but statistics can still be sensitive.</p>
+    </details>
+    <div id="message" role="status" aria-live="polite"></div>
+    <div id="dashboard" hidden>
+      <div class="strip">
+        <div class="context"><span id="mode" class="pill"></span><span id="source"></span></div>
+        <div class="actions">
+          <button id="copy" data-zh="复制摘要">Copy summary</button>
+          <button id="svg" data-zh="保存 SVG 卡片">Save card</button>
+          <button id="json">JSON ↓</button>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="mainpanel panel">
+          <h2 class="kicker" data-zh="文本分布 · UTF-8">Text breakdown · UTF-8</h2>
+          <div class="metric"><strong id="share"></strong><p id="metricLabel"></p></div>
+          <div id="stack" aria-hidden="true"></div>
+          <div id="legend"></div>
+        </section>
+        <section class="panel cap">
+          <h2 class="kicker" data-zh="试算 · 限制每次输出大小">What if you capped each result?</h2>
+          <div class="rangeTitle"><output id="capLabel" for="cap">8 KiB</output>
+            <span data-zh="每条上限">per result</span>
+          </div>
+          <input id="cap" type="range" min="0" max="10" step="1" value="3" aria-label="Simulated limit in KiB">
+          <div class="rangeEnds"><span>1 KiB</span><span>1 MiB</span></div>
+          <div class="effect"><strong id="reduction"></strong> <span id="affected"></span></div>
+          <small data-zh="只模拟字节变化，不修改文件。截短可能丢失有用内容。">Simulation only. No files changed. Truncation may lose useful detail.</small>
+        </section>
+      </div>
+      <div id="tip" hidden></div>
+      <div id="notes"></div>
+      <section class="tablepanel panel">
+        <div class="tabletop">
+          <div><h2 data-zh="逐条查看输出">Tool results</h2><span id="repeatStat"></span></div>
+          <div class="filters">
+            <select aria-label="Filter results" id="filter">
+              <option value="all" data-zh="全部输出">All results</option>
+              <option value="repeat" data-zh="完全重复">Exact repeats</option>
+              <option value="large" data-zh="超过上限">Above cap</option>
+            </select>
+            <select aria-label="Sort results" id="sort">
+              <option value="size" data-zh="从大到小">Largest first</option>
+              <option value="line" data-zh="按行号">Log order</option>
+            </select>
+          </div>
+        </div>
+        <div class="row rowhead">
+          <span data-zh="行号">Line</span><span data-zh="工具">Tool</span>
+          <span class="relative" data-zh="相对最大值">Relative size</span><span data-zh="大小">Size</span>
+        </div>
+        <div id="rows"></div>
+        <button class="plain" id="more" hidden data-zh="再显示 25 条">Show 25 more</button>
+        <small class="footnote" data-zh="展开任意行可查看本地原文片段，可能包含敏感信息。所有导出均省略片段。">Open a row to see a local excerpt. It may contain sensitive text. Excerpts are excluded from exports.</small>
+      </section>
+      <details class="methods" open>
+        <summary data-zh="模型报告的 token 与统计范围">Reported tokens &amp; measurement notes</summary>
+        <p id="tokens"></p>
+        <p data-zh="按 UTF-8 字节累计日志中识别到的文字和工具输入，包含压缩前的历史记录。忽略图片、隐藏推理和事件封装。重复是指工具返回的文字完全相同。">We count UTF-8 bytes of recognized text and tool inputs across the log, including history before compaction. Images, hidden reasoning and event envelopes are excluded. Repeats are exact matches of extracted result text.</p>
+        <p data-zh="这些数字不能还原当前上下文占用或费用。Codex 取最后一份累计用量，Claude Code 按消息 ID 去重后相加，输入含缓存。">This cannot reconstruct the live context window or bill. Codex uses the last cumulative usage snapshot. Claude Code sums usage by message ID. Input includes cached tokens.</p>
+      </details>
+    </div>
+    <noscript>Enable JavaScript to analyze logs offline.</noscript>
+  </main>
+  <footer><b>ctxbite</b> v1.0.0 <span data-zh="单文件 · 零依赖 · 无遥测">Single file · Zero dependencies · No telemetry</span></footer>
+</div>
+<div id="drop" hidden><strong data-zh="放入一份 .jsonl 文件">Drop one .jsonl file</strong></div>
+<script>/*APP*/</script>
+</body>
+</html>
