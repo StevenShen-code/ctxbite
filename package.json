@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "Find the biggest tool outputs in a Codex or Claude Code session, offline.",
   "license": "MIT",
+  "homepage": "https://stevenshen-code.github.io/ctxbite/",
+  "repository": "github:StevenShen-code/ctxbite",
   "bin": { "ctxbite": "./bin/ctxbite.cjs" },
   "files": ["bin", "src/core.js", "src/report.js", "src/demo.js", "assets/demo.svg", "index.html", "README.zh-CN.md"],
   "engines": { "node": ">=20" },

@@ -4,13 +4,15 @@
 
 [English](README.md) · [MIT 许可证](LICENSE)
 
-**[下载离线网页](https://github.com/StevenShen-code/ctxbite/releases/download/v1.0.0/ctxbite.html)** · [查看版本](https://github.com/StevenShen-code/ctxbite/releases/tag/v1.0.0)
+**[在线体验中文演示](https://stevenshen-code.github.io/ctxbite/?lang=zh)** · [下载离线网页](https://github.com/StevenShen-code/ctxbite/releases/download/v1.0.0/ctxbite.html) · [查看版本](https://github.com/StevenShen-code/ctxbite/releases/tag/v1.0.0)
 
-![合成示例，工具输出占已统计文本的 81%，最大项是 48 KiB 的 git diff](assets/demo.svg)
+[![合成示例，工具输出占已统计文本的 81%，最大项是 48 KiB 的 git diff](assets/demo.svg)](https://stevenshen-code.github.io/ctxbite/?lang=zh)
 
 ## 怎么用
 
-在 GitHub 打开 [index.html](index.html)，点 **Download raw file** 下载后双击。右上角可以切换中文。首页自带合成示例。选择一份 UTF-8 编码的 `.jsonl`，展开某一行即可查看本地片段。无需安装、登录或提供 API 密钥。
+打开[中文演示](https://stevenshen-code.github.io/ctxbite/?lang=zh)，把每条上限从 8 KiB 调到 16 KiB。示例中预计减少的文字量会从 80 KiB 变为 48 KiB。选择“完全重复”就能找到重复读文件的记录。整个过程无需提供自己的日志。
+
+如需分析私密日志，可[下载离线网页](https://github.com/StevenShen-code/ctxbite/releases/download/v1.0.0/ctxbite.html)，断网打开后选择一份 UTF-8 编码的 `.jsonl`，展开某一行即可查看本地片段。在线版和离线版均在本机处理文件。
 
 | 客户端 | 默认会话位置 |
 | --- | --- |

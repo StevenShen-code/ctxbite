@@ -9,6 +9,9 @@ header{padding:22px 0;border-bottom:2px solid}
 .brand{font-size:30px;font-weight:800;letter-spacing:-1.5px;gap:9px}
 .navTools,.offline,.actions,.context,.filters{gap:9px}
 .navTools{gap:18px}
+.source{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid #bfc5bb;border-radius:8px;padding:7px 11px;color:var(--ink);line-height:1.5}
+.source:hover{border-color:var(--ink);background:#fff}
+.source:hover svg{fill:var(--orange)}
 .offline{font:13px var(--mono);color:#325c4e}
 .offline i{width:8px;height:8px;background:#278163;border-radius:50%}
 button,select{font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:white;color:var(--ink);border:1px solid #c9cec5;border-radius:8px;min-height:37px;padding:7px 13px;gap:9px}
@@ -123,4 +126,10 @@ footer span{margin-left:auto}
   .filters{flex-wrap:wrap}
   footer{font-size:12px}
   footer span{text-align:right}
+}
+@media(max-width:440px){
+  .source span{display:none}
+  .source{padding:9px}
+  .navTools{gap:10px}
+  header{flex-wrap:wrap;gap:5px}
 }

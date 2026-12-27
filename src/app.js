@@ -5,7 +5,8 @@
   const comma = n => n.toLocaleString('en-US');
   const zhNames = {results:'工具输出',calls:'工具输入',user:'用户文字',assistant:'助手回复',instructions:'系统指令'};
   const colors = {results:'#ff693d',calls:'#306458',user:'#ac8fd2',assistant:'#202827',instructions:'#d5ba6c'};
-  let zh=false, report, demo=true, limit=25, generation=0, reading=false;
+  let zh=new URLSearchParams(location.search).get('lang')==='zh';
+  let report, demo=true, limit=25, generation=0, reading=false;
   const tr = (en,cn) => zh ? cn : en;
   const cap = () => 2**Number($('cap').value);
   const node = (tag,text='',cls='') => {

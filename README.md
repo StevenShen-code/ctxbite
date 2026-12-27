@@ -4,13 +4,15 @@
 
 [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [What the numbers mean](#what-the-numbers-mean) · [MIT](LICENSE)
 
-**[Download the offline app](https://github.com/StevenShen-code/ctxbite/releases/download/v1.0.0/ctxbite.html)** · [Release notes](https://github.com/StevenShen-code/ctxbite/releases/tag/v1.0.0)
+**[Try the live demo](https://stevenshen-code.github.io/ctxbite/)** · [Download the offline app](https://github.com/StevenShen-code/ctxbite/releases/download/v1.0.0/ctxbite.html) · [Release notes](https://github.com/StevenShen-code/ctxbite/releases/tag/v1.0.0)
 
-![Synthetic Codex example. Tool results account for 81% of tracked text. A git diff returned 48 KiB.](assets/demo.svg)
+[![Synthetic Codex example. Tool results account for 81% of tracked text. A git diff returned 48 KiB.](assets/demo.svg)](https://stevenshen-code.github.io/ctxbite/)
 
 ## Quick start
 
-**Browser** — Save [index.html](index.html) with GitHub's **Download raw file** button and open it locally. The first screen uses synthetic data. Drop one UTF-8 `.jsonl` file onto the page. Open a row to inspect a short local excerpt. No server, install, API key, or telemetry.
+**Browser** — [Open the demo](https://stevenshen-code.github.io/ctxbite/) and move the cap from 8 to 16 KiB. In the built-in example the reduction changes from 80 to 48 KiB. Choose **Exact repeats** to spot a duplicate file read. No log is needed to try it.
+
+For private logs, [download the standalone HTML](https://github.com/StevenShen-code/ctxbite/releases/download/v1.0.0/ctxbite.html), open it offline and drop one UTF-8 `.jsonl` file. Expand a row for a short local excerpt. Both versions process the file locally.
 
 **Terminal** — From a copy of this repository, with Node.js 20 or later, run any of these commands. No dependency installation is needed.
 
